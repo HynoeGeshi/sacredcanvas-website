@@ -1,0 +1,75 @@
+/* The Christmas palette is active only while the seasonal class is present. */
+.christmas-season {
+  --bg: #171b16;
+  --surface: #22291f;
+  --ink: #fbf0e2;
+  --muted: #dfcfc0;
+  --accent: #e2b981;
+  --line: #625744;
+}
+
+.christmas-season .year-round-copy,
+.christmas-copy[hidden] { display: none; }
+.christmas-season .christmas-copy[hidden] { display: inline; }
+
+.christmas-season .site-header {
+  background: #171b16f4;
+  border-color: #a98c623d;
+}
+.christmas-season .hero {
+  position: relative;
+  isolation: isolate;
+}
+.christmas-season .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 48%, #643c342f, transparent 68%);
+  pointer-events: none;
+}
+.christmas-season .hero h1 em { color: #dfa79a; }
+.christmas-season .hero-visual { border-color: #a98c6291; background: #30281e; }
+.christmas-season .hero-picture::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: url("./sacred-christmas-lounge.webp") 57% center / cover no-repeat;
+  filter: brightness(calc(1 - .22 * var(--scene-night, 0)));
+}
+.christmas-season .hero-visual::after { z-index: 1; }
+.christmas-season .hero-brand { z-index: 2; background: #23291fe8; }
+.christmas-season .hero-brand img,
+.christmas-season .community-panel img { content: url("./sacred-christmas-icon.webp"); }
+.christmas-season .clip-sunset {
+  background-image: linear-gradient(#170f0d48, #170f0d9c), url("./sacred-christmas-lounge.webp");
+}
+.christmas-season .clip-dusk { background: linear-gradient(130deg, #202b22, #344131); }
+.christmas-season .clip-rose { background: linear-gradient(130deg, #392324, #5b3730); }
+
+.christmas-season .button:hover { background: #efcd9a; border-color: #efcd9a; }
+.christmas-season .button-quiet:hover { background: #36352a; border-color: var(--accent); }
+.christmas-season :focus-visible { outline-color: #efcd9a; }
+.christmas-season .social-section {
+  --social-accent: #d6ae90;
+  background: #242a21;
+  color: #f6e8d9;
+  border-color: #584c3c;
+}
+.christmas-season .social-grid a { background: #303529; border-color: #998269; }
+.christmas-season .social-grid a:hover { background: #3c3d30; border-color: var(--social-accent); }
+.christmas-season .social-grid a > :last-child { color: var(--social-accent); }
+
+.christmas-season .membership-panel { background: #322323; }
+.christmas-season .community-panel {
+  background: linear-gradient(115deg, #333b2e, #24291f 66%);
+  border-color: #736043;
+}
+.christmas-season :is(.support-section, .support-prompt) {
+  --support-coral: #e2b981;
+  --support-line: #9c855b80;
+  background: radial-gradient(ellipse at top left, #61463c77, transparent 70%), #26261e;
+}
+.christmas-season :is(.support-card, .support-prompt-actions) .button:hover { background: #efcd9a; }
+.christmas-season .site-footer { background: #22251d; }
