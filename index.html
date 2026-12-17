@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#171210">
+  <meta name="theme-color" content="#181311">
   <title>The Sacred Canvas | Jabrayah</title>
   <meta name="description" content="Find Jabrayah’s latest videos, LIVE schedule, and Sacred’s Lounge.">
   <link rel="canonical" href="https://thesacredcanvas.net/">
   <link rel="icon" href="./sunshine-favicon.svg" type="image/svg+xml">
   <script src="/christmas-theme.js"></script>
-  <link rel="stylesheet" href="./site.css?v=platform-palette">
-  <link rel="stylesheet" href="./support-campaign.css">
-  <link rel="stylesheet" href="/christmas.css">
+  <link rel="preload" href="./instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./lounge-edition.css">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://thesacredcanvas.net/">
   <meta property="og:title" content="The Sacred Canvas | Jabrayah">
@@ -25,68 +25,200 @@
 </head>
 <body class="tropical" data-audio="manual" data-video="manual">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="site-shell site-header-inner">
-      <a class="wordmark" href="#home"><span aria-hidden="true">✦</span> The Sacred Canvas</a>
+  <svg class="symbols" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="star" viewBox="0 0 32 40">
+      <path fill="currentColor" d="M16 0C17.6 15.6 19 17.1 32 20 19 22.9 17.6 24.4 16 40 14.4 24.4 13 22.9 0 20 13 17.1 14.4 15.6 16 0Z"/>
+      <path fill="#fff9ec" d="M16 7V20H5C14 18.9 15.3 17.4 16 7ZM16 33V20H27C18 21.1 16.7 22.6 16 33Z"/>
+    </symbol>
+    <symbol id="audio" viewBox="0 0 26 24">
+      <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 10v4M7.5 5v14M13 2v20M18.5 7v10M24 9v6"/>
+    </symbol>
+  </svg>
+  <header class="site-header" id="home">
+    <div class="site-shell masthead">
+      <a class="wordmark" href="#home"><svg class="star" aria-hidden="true"><use href="#star"></use></svg> The Sacred Canvas</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#start-here">Start Here</a>
+        <a href="#start-here">Start here</a>
         <a href="#moments">Watch</a>
-        <a href="#schedule">LIVE</a>
-        <a href="#support" class="support-nav-link">Support</a>
+        <a href="#schedule">Live</a>
+        <a href="#discord">Discord</a>
+        <a href="#support">Support</a>
       </nav>
-      <a class="button button-quiet header-discord" href="#discord">Discord</a>
+      <div class="player-switch">
+        <svg aria-hidden="true"><use href="#audio"></use></svg>
+        <button id="enter-vibe" type="button" aria-pressed="false" title="Play or pause lounge music" aria-describedby="vibe-label">Enter the Vibe</button>
+        <span class="visually-hidden" id="vibe-label">Play or pause lounge music</span>
+      </div>
     </div>
   </header>
-
   <main id="main-content" tabindex="-1">
-    <section class="hero site-shell" id="home" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Jabrayah · The Sacred Canvas</p>
-        <h1 id="home-title"><span class="year-round-copy">Sunshine &amp;<br><em>Soft Life.</em></span><span class="christmas-copy" hidden>A Sacred<br><em>Christmas.</em></span></h1>
-        <p class="hero-intro"><span class="year-round-copy">My corner of the internet for cozy moments, live conversations, and a community that feels like coming home.</span><span class="christmas-copy" hidden>Come get cozy this Christmas. Catch me live, watch my latest videos, and join us in Sacred’s Lounge.</span></p>
-        <div class="actions">
-          <a class="button" href="#start-here">Find me online <span aria-hidden="true">↓</span></a>
-          <a class="button button-quiet platform-link" href="https://discord.gg/K2vzdx55bA" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-discord"></use></svg> Join the Lounge</a>
-        </div>
-        <button class="text-link vibe-toggle" id="enter-vibe" type="button" aria-pressed="false">Enter the Vibe</button>
-      </div>
-      <div class="hero-visual">
-        <picture class="hero-picture">
-          <source media="(max-width: 700px)" srcset="./coastal-mobile.webp">
-          <img src="./coastal-twilight.webp" alt="" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="hero-brand">
-          <img src="./lounge-logo-920.webp" alt="" width="56" height="56" decoding="async">
-          <span>Sacred’s Lounge</span>
-          <a href="#discord" class="hero-community-link" aria-label="About Sacred’s Lounge" title="About Sacred’s Lounge">↓</a>
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero-visual" aria-hidden="true"></div>
+      <div class="site-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">At home with Jabrayah</p>
+          <h1 id="home-title"><span class="year-round-copy">Sunshine &amp;<br><em>Soft Life.</em></span><span class="christmas-copy">A Sacred<br><em>Christmas.</em></span></h1>
+          <p class="hero-intro"><span class="year-round-copy">A little sunshine, a place to unwind. Come say hey on live or pull up a seat in Sacred’s Lounge.</span><span class="christmas-copy">Come get cozy with me. Catch a live chat or pull up a seat in Sacred’s Lounge.</span></p>
+          <div class="actions">
+            <a class="button" href="https://www.tiktok.com/@thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg> Follow on TikTok</a>
+            <a class="button button-quiet" href="#start-here">All my links</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="social-section" id="start-here" aria-labelledby="start-here-title" tabindex="-1">
-      <div class="site-shell">
-        <div class="section-head">
-          <h2 id="start-here-title">Find me online.</h2>
-          <a class="text-link" href="https://msha.ke/thesacredcanvas/" target="_blank" rel="noopener noreferrer">Milkshake link page ↗</a>
-        </div>
+    <section id="start-here" class="social-section" aria-labelledby="start-here-title" tabindex="-1">
+      <div class="site-shell social-inner">
+        <h2 id="start-here-title">Find me <em>online.</em></h2>
         <nav class="social-grid" aria-label="Follow and subscribe to Jabrayah">
-          <a href="https://www.tiktok.com/@thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg><span>TikTok</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.instagram.com/thesacredcanvas_/" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-instagram"></use></svg><span>Instagram</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.tiktok.com/@thesacredcanvas/live" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg><span>TikTok LIVE</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.patreon.com/TheSacredCanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-patreon"></use></svg><span>Patreon <small>18+</small></span><span aria-hidden="true">↗</span></a>
-          <a href="https://discord.gg/K2vzdx55bA" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-discord"></use></svg><span>Discord</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.youtube.com/channel/UCDf4sZveR_Ykks7nnIeMqeQ" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-youtube"></use></svg><span>YouTube</span><span aria-hidden="true">↗</span></a>
-          <a href="https://x.com/Thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-x"></use></svg><span>X</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.clapperapp.com/Thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-clapper"></use></svg><span>Clapper</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.twitch.tv/thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-twitch"></use></svg><span>Twitch</span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.tiktok.com/@thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg><span>TikTok</span></a>
+          <a href="https://www.instagram.com/thesacredcanvas_/" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-instagram"></use></svg><span>Instagram</span></a>
+          <a href="https://www.tiktok.com/@thesacredcanvas/live" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg><span>TikTok LIVE</span></a>
+          <a href="https://www.patreon.com/TheSacredCanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-patreon"></use></svg><span>Patreon <small>18+</small></span></a>
+          <a href="https://discord.gg/K2vzdx55bA" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-discord"></use></svg><span>Discord</span></a>
+          <a href="https://www.youtube.com/channel/UCDf4sZveR_Ykks7nnIeMqeQ" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-youtube"></use></svg><span>YouTube</span></a>
+          <a href="https://x.com/Thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-x"></use></svg><span>X</span></a>
+          <a href="https://www.clapperapp.com/Thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-clapper"></use></svg><span>Clapper</span></a>
+          <a href="https://www.twitch.tv/thesacredcanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-twitch"></use></svg><span>Twitch</span></a>
+          <a href="https://msha.ke/thesacredcanvas/" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l3-3.1a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1L4 14a5 5 0 0 0 7 7l2-2"/></svg><span>Milkshake</span></a>
         </nav>
       </div>
     </section>
 
-    <div class="site-shell">
-      <section class="section support-section" id="support" aria-labelledby="support-title">
-        <h2 id="support-title">Support The Sacred Canvas</h2>
-        <p>If you’d like to give, you can send one-time support through Cash App.</p>
+    <section class="site-shell moments" id="moments" aria-labelledby="moments-title">
+      <div class="section-head">
+        <h2 id="moments-title">Recent <em>moments.</em></h2>
+        <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas" target="_blank" rel="noopener noreferrer">More on TikTok</a>
+      </div>
+      <div class="feed">
+        <article class="clip">
+          <div class="clip-player clip-sunset">
+            <button class="video-load" data-video="7693353948807253279" data-title="Stronger, one day at a time." aria-label="Play TikTok post: Stronger, one day at a time."><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.5a1.4 1.4 0 0 1 2.1-1.2l13 7.5a1.4 1.4 0 0 1 0 2.4l-13 7.5A1.4 1.4 0 0 1 6 19.5Z"/></svg></button>
+          </div>
+          <div class="clip-copy">
+            <h3>Stronger, one day at a time.</h3>
+            <p>A chapter in my personal growth journey.</p>
+            <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7693353948807253279" target="_blank" rel="noopener noreferrer">Watch on TikTok</a>
+          </div>
+        </article>
+        <article class="clip">
+          <div class="clip-player clip-dusk">
+            <button class="video-load" data-video="7686568718834453791" data-title="I was just thinking about you." aria-label="Play TikTok post: I was just thinking about you."><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.5a1.4 1.4 0 0 1 2.1-1.2l13 7.5a1.4 1.4 0 0 1 0 2.4l-13 7.5A1.4 1.4 0 0 1 6 19.5Z"/></svg></button>
+          </div>
+          <div class="clip-copy">
+            <h3>I was just thinking about you.</h3>
+            <p>A little hello from my corner of the internet.</p>
+            <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7686568718834453791" target="_blank" rel="noopener noreferrer">Watch on TikTok</a>
+          </div>
+        </article>
+        <article class="clip">
+          <div class="clip-player clip-rose">
+            <button class="video-load" data-video="7691849694305094942" data-title="Thank you for coming to see me." aria-label="Play TikTok post: Thank you for coming to see me."><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4.5a1.4 1.4 0 0 1 2.1-1.2l13 7.5a1.4 1.4 0 0 1 0 2.4l-13 7.5A1.4 1.4 0 0 1 6 19.5Z"/></svg></button>
+          </div>
+          <div class="clip-copy">
+            <h3>Thank you for coming to see me.</h3>
+            <p>For everyone who keeps showing up.</p>
+            <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7691849694305094942" target="_blank" rel="noopener noreferrer">Watch on TikTok</a>
+          </div>
+        </article>
+      </div>
+      <p class="fine">Tap play to load a video from TikTok. Looking for the next live? <a class="text-link" href="#schedule">See my schedule.</a></p>
+    </section>
+
+    <section class="broadcast" id="schedule" aria-labelledby="schedule-title">
+      <div class="site-shell split">
+        <div>
+          <p class="eyebrow">TikTok LIVE</p>
+          <h2 id="schedule-title">Come hang <em>out.</em></h2>
+          <p>I’m usually on in the afternoon or evening. Times can shift, so check TikTok to see if I’m live.</p>
+          <a class="button" href="https://www.tiktok.com/@thesacredcanvas/live" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg> Open TikTok LIVE</a>
+        </div>
+        <dl class="live-times">
+          <div>
+            <dt><svg class="time-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7"/><path d="M16 1v4m0 22v4M1 16h4m22 0h4M5.4 5.4l2.8 2.8m15.6 15.6 2.8 2.8m0-21.2-2.8 2.8M8.2 23.8l-2.8 2.8"/></svg>Afternoons</dt>
+            <dd>2–5 PM <small>ET</small></dd>
+          </div>
+          <div>
+            <dt><svg class="time-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3a13.3 13.3 0 1 0 16 16A12 12 0 0 1 13 3Z"/><path d="m22 2 1.5 5.5L29 9l-5.5 1.5L22 16l-1.5-5.5L15 9l5.5-1.5Z"/></svg>Evenings</dt>
+            <dd>7–10 PM <small>ET</small></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="community" id="discord" aria-labelledby="discord-title">
+      <div class="site-shell community-inner">
+        <div class="emblem" aria-hidden="true">
+          <img class="year-round-copy" src="./lounge-logo-920.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+          <img class="christmas-copy" src="./sacred-christmas-icon.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="eyebrow">Our Discord community</p>
+          <h2 id="discord-title">Sacred’s <em>Lounge.</em></h2>
+          <p>When the live ends, we keep talking here. Come introduce yourself and stay a while.</p>
+          <div class="actions">
+            <a class="button" href="https://discord.gg/K2vzdx55bA" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-discord"></use></svg> Join the Lounge</a>
+            <a class="text-link" href="https://discord.com/channels/1558433599479615610/1558433600058302475" target="_blank" rel="noopener noreferrer">Already a member? Open Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-shell split atmosphere" id="sounds" aria-labelledby="sound-title">
+      <div>
+        <h2 id="sound-title">Lounge <em>sounds.</em></h2>
+        <p>Mix the music with a little rain or a crackling fire. Sound starts when you choose and pauses when you open a video.</p>
+        <button class="button button-quiet" id="music-toggle" type="button" aria-pressed="false">Play lounge music</button>
+        <p id="music-status" class="fine" role="status">Music off</p>
+      </div>
+      <div>
+        <div class="sound-mixer">
+          <label for="music-volume">Music<input type="range" id="music-volume" min="0" max="100" value="18"></label>
+          <label for="rain-volume">Rain<input type="range" id="rain-volume" min="0" max="100" value="12"></label>
+          <label for="fire-volume">Fireplace<input type="range" id="fire-volume" min="0" max="100" value="8"></label>
+          <label for="ui-volume">Interaction sounds<input type="range" id="ui-volume" min="0" max="100" value="0"></label>
+        </div>
+        <div class="actions sound-actions">
+          <button class="text-link" id="master-mute" type="button" aria-pressed="false">Mute all</button>
+          <button class="text-link" id="motion-toggle" type="button" aria-pressed="false">Pause scenery</button>
+        </div>
+        <audio id="lounge-music" src="./lounge-music.wav" preload="none" loop></audio>
+        <details><summary>About the music</summary><p>SacredCanvas Lounge Study, October 9, 2026. Original synthesized music created for this site without third-party samples or recordings.</p></details>
+      </div>
+    </section>
+
+    <section class="membership" id="membership" aria-labelledby="membership-title">
+      <div class="site-shell membership-inner">
+        <div>
+          <p class="eyebrow">Patreon · 18+</p>
+          <h2 id="membership-title">For my <em>members.</em></h2>
+          <p>Find my members’ posts, guided meditation and stream updates on Patreon. You can see the current tiers and prices there, too.</p>
+        </div>
+        <div class="member-links">
+          <a class="button button-quiet" href="https://www.patreon.com/TheSacredCanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-patreon"></use></svg> Explore Patreon · 18+</a>
+          <a class="text-link" href="https://www.patreon.com/Thesacredcanvas/posts/158330175" target="_blank" rel="noopener noreferrer">Guided meditation · Patreon 18+</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-shell split chapter">
+      <section class="chapter-section" id="florida" aria-labelledby="mission-title">
+        <div id="mission" class="chapter-copy">
+          <p class="eyebrow">The next chapter</p>
+          <h2 id="mission-title">A fresh <em>start.</em></h2>
+          <p>A little more sunshine and a room of my own to create in. I’ll share the everyday moments with you as I get settled.</p>
+        </div>
+        <div id="milestones" class="panel">
+          <details><summary>The vision</summary><p>A fresh start with room for creativity, comfort, and everyday moments worth sharing.</p></details>
+          <details><summary>Making room</summary><p>I’m figuring out how to make this space feel like home.</p></details>
+          <details><summary>Finding a new rhythm</summary><p>I’m bringing you along as I find a new routine for filming and going live.</p></details>
+          <p class="fine">Optional personal support is available through PayPal @aurorathehealer or <a class="text-link" href="https://cash.app/$Thejahbrayahshow" target="_blank" rel="noopener noreferrer">Cash App $Thejahbrayahshow</a>.</p>
+        </div>
+      </section>
+
+      <section class="support-section" id="support" aria-labelledby="support-title">
+        <p class="eyebrow">One-time gifts</p>
+        <h2 id="support-title">Support <em>The Sacred Canvas</em></h2>
         <div class="support-options">
           <article class="support-card" data-thanksgiving-support hidden>
             <h3>Thanksgiving gratitude</h3>
@@ -95,143 +227,34 @@
           </article>
           <article class="support-card">
             <h3>My first place by myself</h3>
-            <p>If you’d like to chip in for moving costs and help me get settled, I’d be grateful.</p>
+            <p>If you’d like to help with moving costs as I settle in, you can send a one-time gift through Cash App. Thank you for being here.</p>
             <a class="button" data-support-payment href="https://cash.app/$Thejahbrayahshow" target="_blank" rel="noopener noreferrer">Help With My Move</a>
           </article>
         </div>
-        <p>Cash App recipient <strong>$Thejahbrayahshow</strong>. Check the recipient before sending.</p>
-      </section>
-
-      <section class="section site-section" id="moments" aria-labelledby="moments-title">
-        <div class="section-head">
-          <h2 id="moments-title">Recent moments.</h2>
-          <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas" target="_blank" rel="noopener noreferrer">More on TikTok ↗</a>
-        </div>
-        <div class="feed">
-          <article class="clip">
-            <div class="clip-player clip-sunset">
-              <button class="video-load" data-video="7693353948807253279" data-title="Stronger, one day at a time." aria-label="Play TikTok post: Stronger, one day at a time."><span class="play-icon" aria-hidden="true">▶</span> Play TikTok</button>
-            </div>
-            <div class="clip-copy">
-              <h3>Stronger, one day at a time.</h3>
-              <p>A chapter in my personal growth journey.</p>
-              <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7693353948807253279" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
-            </div>
-          </article>
-          <article class="clip">
-            <div class="clip-player clip-dusk">
-              <button class="video-load" data-video="7686568718834453791" data-title="I was just thinking about you." aria-label="Play TikTok post: I was just thinking about you."><span class="play-icon" aria-hidden="true">▶</span> Play TikTok</button>
-            </div>
-            <div class="clip-copy">
-              <h3>I was just thinking about you.</h3>
-              <p>A little hello from my corner of the internet.</p>
-              <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7686568718834453791" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
-            </div>
-          </article>
-          <article class="clip">
-            <div class="clip-player clip-rose">
-              <button class="video-load" data-video="7691849694305094942" data-title="Thank you for coming to see me." aria-label="Play TikTok post: Thank you for coming to see me."><span class="play-icon" aria-hidden="true">▶</span> Play TikTok</button>
-            </div>
-            <div class="clip-copy">
-              <h3>Thank you for coming to see me.</h3>
-              <p>For everyone who keeps showing up.</p>
-              <a class="text-link" href="https://www.tiktok.com/@thesacredcanvas/video/7691849694305094942" target="_blank" rel="noopener noreferrer">Watch on TikTok ↗</a>
-            </div>
-          </article>
-        </div>
-        <p class="fine">TikTok’s player loads when you tap play. For live streams, <a class="text-link" href="#schedule">check the schedule</a>.</p>
-      </section>
-
-      <div class="feature-grid">
-        <section class="panel" id="schedule" aria-labelledby="schedule-title">
-          <h2 id="schedule-title">Come hang out live.</h2>
-          <dl class="live-times">
-            <div><dt>Afternoons</dt><dd>2–5 PM ET</dd></div>
-            <div><dt>Evenings</dt><dd>7–10 PM ET</dd></div>
-          </dl>
-          <p>These are flexible daily windows. Check TikTok to see when I’m live.</p>
-          <a class="button platform-link" href="https://www.tiktok.com/@thesacredcanvas/live" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-tiktok"></use></svg> Open TikTok LIVE ↗</a>
-        </section>
-        <section class="panel membership-panel" id="membership" aria-labelledby="membership-title">
-          <h2 id="membership-title">Find me on Patreon.</h2>
-          <p>Explore member content and stream updates. See the current tiers, pricing, and access details on Patreon.</p>
-          <a class="button button-quiet platform-link" href="https://www.patreon.com/TheSacredCanvas" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-patreon"></use></svg> Explore Patreon · 18+ ↗</a>
-          <a class="text-link meditation-link" href="https://www.patreon.com/Thesacredcanvas/posts/158330175" target="_blank" rel="noopener noreferrer">Guided meditation · Patreon 18+ ↗</a>
-        </section>
-      </div>
-
-      <section class="community-panel" id="discord" aria-labelledby="discord-title">
-        <img src="./lounge-logo-920.webp" alt="" width="180" height="180" loading="lazy" decoding="async">
-        <div>
-          <h2 id="discord-title">Sacred’s Lounge.</h2>
-          <p>Join the conversation and spend time with the community on Discord.</p>
-          <div class="actions">
-            <a class="button platform-link" href="https://discord.gg/K2vzdx55bA" target="_blank" rel="noopener noreferrer"><svg class="platform-icon" aria-hidden="true"><use href="./social-icons.svg#icon-discord"></use></svg> Join the Lounge ↗</a>
-            <a class="text-link" href="https://discord.com/channels/1558433599479615610/1558433600058302475" target="_blank" rel="noopener noreferrer">Already a member? Open Discord ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section chapter-section" id="florida" aria-labelledby="mission-title">
-        <div id="mission" class="chapter-copy">
-          <p class="eyebrow">The next chapter</p>
-          <h2 id="mission-title">A fresh start.<br><em>The same heart.</em></h2>
-          <p>A little more sunshine and space to create. I’m sharing the story as this next chapter comes together.</p>
-          <a class="text-link" href="#milestones">Explore the milestones ↓</a>
-        </div>
-        <div id="milestones" class="panel">
-          <h3>One chapter at a time.</h3>
-          <details><summary>The vision</summary><p>A fresh start with room for creativity, comfort, and everyday moments worth sharing.</p></details>
-          <details><summary>Making room</summary><p>Making room for new ideas and sharing updates as plans come together.</p></details>
-          <details><summary>Finding a new rhythm</summary><p>Making new content and bringing the Sacred community along.</p></details>
-          <p class="fine">Optional personal support is available through PayPal @aurorathehealer or <a class="text-link" href="https://cash.app/$Thejahbrayahshow" target="_blank" rel="noopener noreferrer">Cash App $Thejahbrayahshow</a>.</p>
-        </div>
-      </section>
-
-      <section class="section site-section faq-section" aria-labelledby="faq-title">
-        <div class="section-head"><h2 id="faq-title">Good to know.</h2></div>
-        <div class="faq-grid">
-          <div>
-            <details><summary>Where can I see membership options?</summary><p>Patreon shows the current tiers, prices, benefits, and billing and cancellation terms. Availability and private streams depend on the tier. The Patreon links on this site are marked 18+.</p></details>
-            <details><summary>Can I offer one-time support?</summary><p>Go to <a class="text-link" href="#support">Support The Sacred Canvas</a> for Cash App. The PayPal handle is listed in the Next Chapter section.</p></details>
-            <details><summary>What happens when I load a video?</summary><p>The TikTok player loads only after you select it. TikTok then receives your browser connection information and may use cookies under its privacy policy.</p></details>
-          </div>
-          <div>
-            <details><summary>Is personal support a charity donation?</summary><p>This is Jabrayah’s personal moving goal. Support through PayPal or Cash App is a personal gift. It does not purchase goods or a membership, carry a tax-deduction claim, or guarantee a move date.</p></details>
-            <details><summary>Can I see a fundraiser total?</summary><p>Financial totals, member counts, and donor information are private. Payments happen through the payment app you choose.</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="section atmosphere panel" aria-labelledby="sound-title">
-        <div>
-          <h2 id="sound-title">Lounge sounds.</h2>
-          <p>Music, rain, and fireplace sounds start when you choose. Audio pauses when you open a video.</p>
-          <button class="button button-quiet" id="music-toggle" type="button" aria-pressed="false">Play lounge music</button>
-          <p id="music-status" class="fine" role="status">Music off</p>
-        </div>
-        <div>
-          <div class="sound-mixer">
-            <label for="music-volume">Music<input type="range" id="music-volume" min="0" max="100" value="18"></label>
-            <label for="rain-volume">Rain<input type="range" id="rain-volume" min="0" max="100" value="12"></label>
-            <label for="fire-volume">Fireplace<input type="range" id="fire-volume" min="0" max="100" value="8"></label>
-            <label for="ui-volume">Interaction sounds<input type="range" id="ui-volume" min="0" max="100" value="0"></label>
-          </div>
-          <div class="actions sound-actions">
-            <button class="text-link" id="master-mute" type="button" aria-pressed="false">Mute all</button>
-            <button class="text-link" id="motion-toggle" type="button" aria-pressed="false">Pause scenery</button>
-          </div>
-          <audio id="lounge-music" src="./lounge-music.wav" preload="none" loop></audio>
-          <details><summary>About the music</summary><p>SacredCanvas Lounge Study, October 9, 2026. Original synthesized music created for this site without third-party samples or recordings.</p></details>
-        </div>
+        <p class="fine">Cash App recipient <strong>$Thejahbrayahshow</strong>. Check the recipient before sending.</p>
       </section>
     </div>
+
+    <section class="site-shell faq-section split" aria-labelledby="faq-title">
+      <div class="section-head"><h2 id="faq-title">Good to <em>know.</em></h2></div>
+      <div class="faq-grid">
+        <div>
+          <details><summary>Where can I see membership options?</summary><p>Patreon shows the current tiers, prices, benefits, and billing and cancellation terms. Availability and private streams depend on the tier. The Patreon links on this site are marked 18+.</p></details>
+          <details><summary>Can I offer one-time support?</summary><p>Go to <a class="text-link" href="#support">Support The Sacred Canvas</a> for Cash App. The PayPal handle is listed under “A fresh start.”</p></details>
+          <details><summary>What happens when I load a video?</summary><p>The TikTok player loads only after you select it. TikTok then receives your browser connection information and may use cookies under its privacy policy.</p></details>
+        </div>
+        <div>
+          <details><summary>Is personal support a charity donation?</summary><p>This is Jabrayah’s personal moving goal. Support through PayPal or Cash App is a personal gift. It does not purchase goods or a membership, carry a tax-deduction claim, or guarantee a move date.</p></details>
+          <details><summary>Can I see a fundraiser total?</summary><p>Financial totals, member counts, and donor information are private. Payments happen through the payment app you choose.</p></details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact">
     <div class="site-shell footer-inner">
       <div>
-        <a class="wordmark" href="#home"><span aria-hidden="true">✦</span> The Sacred Canvas</a>
+        <a class="wordmark" href="#home"><svg class="star" aria-hidden="true"><use href="#star"></use></svg> The Sacred Canvas</a>
         <p class="fine">© 2026 Jabrayah</p>
       </div>
       <div>
@@ -239,8 +262,9 @@
         <a class="text-link" href="mailto:thesacredcanvasllc@gmail.com">thesacredcanvasllc@gmail.com</a>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#sounds">Sound settings</a>
         <a href="#florida">Next chapter</a>
-        <a href="#home">Back to top ↑</a>
+        <a href="#home">Back to top</a>
       </nav>
     </div>
   </footer>
